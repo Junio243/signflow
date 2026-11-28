@@ -1,0 +1,52 @@
+# Dependency Review Configuration
+# https://github.com/actions/dependency-review-action
+
+# Severity thresholds
+fail-on-severity: high
+
+# Allow specific licenses
+allow-licenses:
+  - MIT
+  - Apache-2.0
+  - BSD-2-Clause
+  - BSD-3-Clause
+  - ISC
+  - CC0-1.0
+  - Unlicense
+  - Zlib
+  - GPL-2.0
+  - GPL-3.0
+
+# Deny specific licenses (copyleft viral)
+deny-licenses:
+  - AGPL-3.0
+  - GPL-2.0-only
+  - GPL-3.0-only
+
+# Allow specific packages with denied licenses (exceptions)
+allow-packages:
+  - name: "signflow"
+    reason: "Project itself is GPL-2.0"
+
+# Scope-specific rules
+scopes:
+  - name: "dependencies"
+    allow-licenses:
+      - MIT
+      - Apache-2.0
+      - BSD-2-Clause
+      - BSD-3-Clause
+      - ISC
+      - CC0-1.0
+      - Unlicense
+      - Zlib
+  - name: "devDependencies"
+    allow-licenses:
+      - MIT
+      - Apache-2.0
+      - BSD-2-Clause
+      - BSD-3-Clause
+      - ISC
+      - CC0-1.0
+      - Unlicense
+      - Zlib

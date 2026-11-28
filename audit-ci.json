@@ -1,0 +1,11 @@
+{
+  "moderate": false,
+  "high": true,
+  "critical": true,
+  "ignore": [],
+  "allowlist": [
+    "esbuild@<=0.24.0",
+    "vite@<=5.0.0"
+  ],
+  "registry": "https://registry.npmjs.org/"
+}

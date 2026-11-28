@@ -1,0 +1,61 @@
+---
+name: "✨ Feature Request"
+description: "Sugira uma nova funcionalidade ou melhoria"
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Adoramos novas ideias! Descreva sua proposta com detalhes.
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problema / Oportunidade"
+      description: "Qual problema isso resolve? Por que é necessário?"
+      placeholder: |
+        Ex: Usuários não conseguem exportar relatórios de auditoria em CSV...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Solução Proposta"
+      description: "Como você imagina a implementação?"
+      placeholder: |
+        Adicionar botão "Exportar CSV" na página de auditoria com opções de filtro...
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternativas Consideradas"
+      description: "Outras soluções que você pensou"
+      placeholder: "Ex: API de exportação, agendamento automático, etc."
+  - type: textarea
+    id: context
+    attributes:
+      label: "Contexto Adicional"
+      description: "Mockups, referências, issues relacionadas, etc."
+      placeholder: "Links, screenshots, issues #..."
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "Prioridade Sugerida"
+      options:
+        - "🔴 Crítica - Bloqueia usuários"
+        - "🟠 Alta - Impacta muitos usuários"
+        - "🟡 Média - Melhoria significativa"
+        - "🟢 Baixa - Nice to have"
+      default: 2
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: "Checklist"
+      options:
+        - label: "Já verifiquei se não existe feature request similar"
+          required: true
+        - label: "Isso se alinha com a roadmap do projeto"
+          required: true

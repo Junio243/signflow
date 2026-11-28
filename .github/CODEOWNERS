@@ -1,0 +1,46 @@
+# CODEOWNERS
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Global owners
+* @Junio243
+
+# Security-related files
+/security @Junio243
+/middleware.ts @Junio243
+/lib/supabaseClient.ts @Junio243
+/lib/errorMessages.ts @Junio243
+/lib/audit.ts @Junio243
+/lib/webhooks @Junio243
+
+# Auth & middleware
+/middleware @Junio243
+/app/(auth) @Junio243
+
+# Database migrations
+/database/migrations @Junio243
+/supabase @Junio243
+
+# CI/CD
+/.github/workflows @Junio243
+/vercel.json @Junio243
+
+# Documentation
+/docs @Junio243
+/README.md @Junio243
+/CHANGELOG.md @Junio243
+/CONTRIBUTING.md @Junio243
+/SECURITY.md @Junio243
+
+# Configuration files
+/package.json @Junio243
+/tsconfig.json @Junio243
+/next.config.mjs @Junio243
+/tailwind.config.ts @Junio243
+/eslint.config.js @Junio243
+
+# Core application
+/lib @Junio243
+/components @Junio243
+/hooks @Junio243
+/contexts @Junio243
+/app @Junio243
