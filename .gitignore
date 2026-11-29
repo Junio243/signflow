@@ -1,0 +1,29 @@
+node_modules
+.next
+.env
+.env.local
+.env.production.local
+.env.development.local
+
+tsconfig.tsbuildinfo
+
+# PWA files
+public/sw.js
+public/sw.js.map
+public/workbox-*.js
+public/workbox-*.js.map
+
+# Certificados digitais (NUNCA commitar!)
+/certificates/
+*.p12
+*.pfx
+*.pem
+*.key
+*.crt
+*.cer
+
+# Generated from the locked PDF.js package before start/build
+public/pdf.worker.min.mjs
+playwright-report/
+test-results/
+coverage/
