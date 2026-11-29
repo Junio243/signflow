@@ -137,3 +137,60 @@
   .productPhoto { aspect-ratio: 3 / 2; }
   .productPanel { position: relative; top: auto; bottom: auto; right: auto; width: auto; margin: -13px 10px 0; }
 }
+
+.productScene { perspective: 1100px; isolation: isolate; }
+.productScene::before {
+  content: ''; position: absolute; z-index: -1; inset: -12px -13px 56px 19px;
+  border: 1px solid #8db89a91; border-radius: 17px; background: #375e4d;
+  transform: rotateY(-12deg) rotateZ(2deg); transform-origin: center;
+}
+.documentObject {
+  position: absolute; left: -24px; bottom: 3px; width: 127px; height: 159px;
+  transform: rotateY(-23deg) rotateX(10deg) rotateZ(-13deg);
+  transform-style: preserve-3d;
+  filter: drop-shadow(9px 14px 14px #0920176e);
+  pointer-events: none;
+}
+.documentFace, .documentEdge {
+  position: absolute; inset: 0;
+  clip-path: polygon(0 0, 72% 0, 100% 23%, 100% 100%, 0 100%);
+}
+.documentEdge {
+  background: #729080; border-radius: 11px;
+  transform: translate3d(7px, 6px, -8px);
+}
+.documentFace {
+  display: flex; flex-direction: column; gap: 10px; padding: 19px 17px;
+  border-radius: 10px; color: #224a39; background: linear-gradient(145deg,#f8fcf1,#cfe6c7);
+}
+.documentFace::before {
+  content: ''; position: absolute; right: 0; top: 0; width: 28%; height: 23%;
+  background: linear-gradient(145deg,#eff8dd,#8fb798);
+  box-shadow: -2px 3px 4px #31564439;
+}
+.documentFace strong { font-size: 17px; letter-spacing: .055em; line-height: 1; }
+.documentFace i { height: 3px; border-radius: 3px; background: #91ab9b; width: 80%; }
+.documentFace i:last-child { width: 61%; }
+.productPanel { box-shadow: 0 8px 0 -4px #bdcdbf, 0 15px 0 -8px #789887, 0 25px 42px #08191366; }
+.panelIcon {
+  border: 1px solid #d1e0ce; box-shadow: 0 2px 0 #c7dbc8;
+  background: linear-gradient(145deg,#f1f8ee,#dcebd9);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .productHome .workflowItem { transition: transform .2s ease, box-shadow .2s ease; }
+  .productHome .workflowItem:hover, .productHome .workflowItem:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 22px #25483a14, 0 3px 0 #d3dfd3;
+  }
+}
+@media (max-width: 850px) {
+  .productScene::before { inset-inline: 12px -6px; }
+  .documentObject { left: 5px; }
+}
+@media (max-width: 640px) {
+  .productScene::before { inset-block: -7px 23%; }
+  .documentObject { left: 4px; top: 9px; bottom: auto; transform: scale(.64) rotateZ(-11deg); transform-origin: top left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .documentObject { transform-style: flat; }
+}

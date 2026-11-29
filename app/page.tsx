@@ -40,6 +40,14 @@ export default function HomePage() {
               sizes="(max-width: 850px) 92vw, 560px"
               className={styles.productPhoto}
             />
+            <div className={styles.documentObject} aria-hidden="true">
+              <span className={styles.documentEdge} />
+              <span className={styles.documentFace}>
+                <FileCheck2 size={25} strokeWidth={1.65} />
+                <strong>PDF</strong>
+                <i /><i /><i />
+              </span>
+            </div>
             <div className={styles.productPanel}>
               <p>O que você quer fazer?</p>
               <ul>
