@@ -1,6 +1,7 @@
 import './globals.css'
 import Link from 'next/link'
 import HeaderClient from '@/components/HeaderClient'
+import SignFlowBrand from '@/components/SignFlowBrand'
 import { Providers } from './providers'
 import type { Metadata, Viewport } from 'next'
 
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
     template: '%s | SignFlow',
   },
   description:
-    'Assine PDFs digitalmente com QR Code e validacao publica auditavel. Simples, rapido e seguro para operacoes profissionais.',
+    'Ferramentas para preparar, assinar e conferir documentos em PDF.',
   keywords: [
     'assinatura digital',
     'assinar PDF',
@@ -34,15 +35,15 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: 'SignFlow',
     title: 'SignFlow - Assinatura Digital de PDFs',
-    description: 'Assine PDFs com QR Code e validacao publica auditavel. Gratis, rapido e seguro.',
+    description: 'Prepare e confira documentos em PDF com o SignFlow.',
     locale: 'pt_BR',
     images: [
       {
-        url: `${SITE_URL}/og-image.png`,
-        width: 1200,
-        height: 630,
+        url: `${SITE_URL}/brand/documentos-signflow.webp`,
+        width: 1440,
+        height: 1152,
         alt: 'SignFlow - Assinatura Digital de PDFs',
-        type: 'image/png',
+        type: 'image/webp',
       },
     ],
   },
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'SignFlow - Assinatura Digital de PDFs',
     description: 'Assine PDFs com QR Code e validacao publica auditavel. Gratis e seguro.',
-    images: [`${SITE_URL}/og-image.png`],
+    images: [`${SITE_URL}/brand/documentos-signflow.webp`],
     creator: '@signflow',
   },
   robots: {
@@ -64,6 +65,7 @@ export const metadata: Metadata = {
     },
   },
   manifest: '/manifest.json',
+  icons: { icon: '/brand/signflow-mark.png', apple: '/brand/signflow-icon-192.png' },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
@@ -127,31 +129,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-950 text-slate-200 safe-area-bottom">
+    <footer className="border-t border-slate-200 bg-[#132b23] text-[#e0e9e2] safe-area-bottom">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr_0.85fr_0.85fr]">
           <div>
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-sm font-bold text-slate-950">
-                SF
-              </span>
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-sky-300">SignFlow</p>
-                <p className="mt-1 text-sm text-slate-400">Assinatura digital institucional</p>
-              </div>
-            </div>
-            <p className="mt-5 max-w-md text-sm leading-7 text-slate-400">
-              Plataforma brasileira para assinatura digital, validacao publica e apresentacao profissional de documentos.
+            <Link href="/" className="inline-flex rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" aria-label="SignFlow, página inicial">
+              <SignFlowBrand onDark />
+            </Link>
+            <p className="mt-5 max-w-xs text-sm leading-7 text-[#bacdc1]">
+              Plataforma brasileira para assinatura e conferência de documentos em PDF.
             </p>
-            <div className="mt-6 flex flex-wrap gap-3 text-xs text-slate-300">
-              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-2">Trilha de auditoria</span>
-            </div>
           </div>
 
           <FooterColumn
             title="Produto"
             links={[
-              { href: '/pricing', label: 'Precos' },
+              { href: '/local', label: 'Estação de PDFs' },
               { href: '/sign', label: 'Assinar documento' },
               { href: '/verify', label: 'Verificar assinatura' },
               { href: '/validate', label: 'Validar documento' },
@@ -162,8 +155,8 @@ function Footer() {
             title="Institucional"
             links={[
               { href: '/about', label: 'Sobre o SignFlow' },
-              { href: '/security', label: 'Seguranca e compliance' },
-              { href: '/contato', label: 'Contato comercial' },
+              { href: '/security', label: 'Segurança' },
+              { href: '/contato', label: 'Contato' },
               { href: '/status', label: 'Status da plataforma' },
             ]}
           />
@@ -179,9 +172,8 @@ function Footer() {
           />
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-[#bacdc1] sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} SignFlow. Todos os direitos reservados.</p>
-          <p>Brasilia/DF • Seguranca, validacao e confianca institucional em uma mesma camada visual.</p>
         </div>
       </div>
     </footer>
@@ -198,10 +190,10 @@ function FooterColumn({
   return (
     <div>
       <p className="text-sm font-semibold text-white">{title}</p>
-      <ul className="mt-4 space-y-3 text-sm text-slate-400">
+      <ul className="mt-4 space-y-3 text-sm text-[#bacdc1]">
         {links.map((link) => (
           <li key={link.href}>
-            <Link className="transition hover:text-sky-300" href={link.href}>
+            <Link className="text-[#bacdc1] transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href={link.href}>
               {link.label}
             </Link>
           </li>

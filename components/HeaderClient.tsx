@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import classNames from 'classnames'
+import SignFlowBrand from './SignFlowBrand'
 import {
   Building2,
   ChevronDown,
@@ -38,11 +39,9 @@ const NAV_LINKS = [
 ]
 
 const LANDING_LINKS = [
-  { href: '/local', label: 'Estação local', requiresAuth: false },
-  { href: '/#beneficios', label: 'Beneficios' },
-  { href: '/#funcionalidades', label: 'Funcionalidades' },
-  { href: '/#seguranca', label: 'Seguranca' },
-  { href: '/pricing', label: 'Precos' },
+  { href: '/#funcionalidades', label: 'Ferramentas' },
+  { href: '/#institucional', label: 'Institucional' },
+  { href: '/validate/demo', label: 'Demonstração' },
 ]
 
 export default function HeaderClient() {
@@ -126,13 +125,15 @@ export default function HeaderClient() {
 
   const handleAnchorClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      setMobileOpen(false)
       if (pathname === '/' && href.startsWith('/#')) {
         e.preventDefault()
         const id = href.replace('/#', '')
         const element = document.getElementById(id)
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          setMobileOpen(false)
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          element.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+          if (window.location.hash !== href.slice(1)) window.history.pushState(null, '', href.slice(1))
         }
       }
     },
@@ -145,26 +146,22 @@ export default function HeaderClient() {
   }, [pathname, user])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/88 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-[#dce3da] bg-white/[.97] backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 lg:px-8">
         <div className="flex items-center gap-3">
           <button
             type="button"
             className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:border-brand-500 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 md:hidden"
-            aria-label="Abrir menu"
+            aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={mobileOpen}
+            aria-controls={mobileOpen ? 'signflow-mobile-navigation' : undefined}
             onClick={() => setMobileOpen((value) => !value)}
           >
             <Menu className="h-5 w-5" aria-hidden />
           </button>
 
-          <Link href="/" className="flex items-center gap-3 text-slate-900" aria-label="SignFlow - pagina inicial">
-            <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-slate-950 text-sm font-bold text-white shadow-sm">
-              SF
-            </span>
-            <span className="flex flex-col leading-none">
-              <span className="text-sm font-semibold uppercase tracking-[0.24em] text-sky-700">SignFlow</span>
-              <span className="mt-1 text-xs font-medium text-slate-500">Assinatura digital institucional</span>
-            </span>
+          <Link href="/" className="rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2a644c]" aria-label="SignFlow, página inicial">
+            <SignFlowBrand />
           </Link>
         </div>
 
@@ -178,7 +175,7 @@ export default function HeaderClient() {
                 href={link.href}
                 onClick={(e) => handleAnchorClick(e, link.href)}
                 className={classNames(
-                  'rounded-xl px-3 py-2 transition hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2',
+                  'rounded-xl px-3 py-2 text-[#234c3d] transition hover:bg-[#eaf1eb] hover:text-[#172c25] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2',
                   isActive && 'bg-slate-100 text-slate-900'
                 )}
               >
@@ -189,29 +186,6 @@ export default function HeaderClient() {
         </nav>
 
         <div className="flex items-center gap-3">
-          {!user && pathname === '/' && (
-            <>
-              <Link
-                href="/contato"
-                className="hidden items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-brand-500 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 lg:inline-flex"
-              >
-                Falar com vendas
-              </Link>
-              <Link
-                href="/signup"
-                className="hidden items-center gap-2 rounded-xl bg-slate-950 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 md:inline-flex"
-              >
-                Criar conta
-              </Link>
-            </>
-          )}
-
-          {!authConfigured && (
-            <span className="rounded-lg border border-red-200 bg-red-50 px-2 py-1 text-xs font-medium text-red-600">
-              Autenticacao indisponivel
-            </span>
-          )}
-
           {user ? (
             <div className="relative" ref={dropdownRef}>
               <button
@@ -262,7 +236,7 @@ export default function HeaderClient() {
                 </div>
               )}
             </div>
-          ) : (
+          ) : authConfigured ? (
             <button
               type="button"
               onClick={handleAuth}
@@ -271,6 +245,8 @@ export default function HeaderClient() {
               <LogIn className="h-4 w-4" aria-hidden />
               Entrar
             </button>
+          ) : (
+            <Link href="/local" className="hidden rounded-lg bg-[#234c3d] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#17382c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2a644c] sm:inline-flex">Abrir estação</Link>
           )}
         </div>
       </div>
@@ -280,7 +256,8 @@ export default function HeaderClient() {
           <div className="mobile-overlay md:hidden" onClick={() => setMobileOpen(false)} aria-hidden="true" />
           <nav
             className="fixed right-0 top-[65px] z-50 h-[calc(100vh-65px)] w-[300px] overflow-y-auto border-l border-slate-200 bg-white px-4 py-6 text-sm font-medium text-slate-700 shadow-2xl transition-transform duration-300 ease-in-out md:hidden"
-            aria-label="Menu movel"
+            aria-label="Menu móvel"
+            id="signflow-mobile-navigation"
           >
             <ul className="flex flex-col gap-1">
               {navLinks.map((link) => {
@@ -292,7 +269,7 @@ export default function HeaderClient() {
                       href={link.href}
                       onClick={(e) => handleAnchorClick(e, link.href)}
                       className={classNames(
-                        'flex min-h-[44px] items-center rounded-lg px-4 py-3 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
+                        'flex min-h-[44px] items-center rounded-lg px-4 py-3 text-[#234c3d] transition hover:bg-[#eaf1eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
                         isActive && 'bg-slate-100 font-semibold text-slate-900'
                       )}
                     >
@@ -308,7 +285,7 @@ export default function HeaderClient() {
                     <Link
                       href="/settings"
                       className={classNames(
-                        'flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-3 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
+                        'flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-3 text-[#234c3d] transition hover:bg-[#eaf1eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
                         pathname === '/settings' && 'bg-slate-100 font-semibold text-slate-900'
                       )}
                     >
@@ -320,7 +297,7 @@ export default function HeaderClient() {
                     <Link
                       href="/certificates"
                       className={classNames(
-                        'flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-3 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
+                        'flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-3 text-[#234c3d] transition hover:bg-[#eaf1eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
                         pathname === '/certificates' && 'bg-slate-100 font-semibold text-slate-900'
                       )}
                     >
@@ -332,7 +309,7 @@ export default function HeaderClient() {
                     <Link
                       href="/sign"
                       className={classNames(
-                        'flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-3 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
+                        'flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-3 text-[#234c3d] transition hover:bg-[#eaf1eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
                         pathname === '/sign' && 'bg-slate-100 font-semibold text-slate-900'
                       )}
                     >
@@ -344,7 +321,7 @@ export default function HeaderClient() {
                     <Link
                       href="/history"
                       className={classNames(
-                        'flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-3 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
+                        'flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-3 text-[#234c3d] transition hover:bg-[#eaf1eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
                         pathname === '/history' && 'bg-slate-100 font-semibold text-slate-900'
                       )}
                     >
@@ -356,7 +333,7 @@ export default function HeaderClient() {
                     <Link
                       href="/verify"
                       className={classNames(
-                        'flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-3 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
+                        'flex min-h-[44px] items-center gap-2 rounded-lg px-4 py-3 text-[#234c3d] transition hover:bg-[#eaf1eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600',
                         pathname === '/verify' && 'bg-slate-100 font-semibold text-slate-900'
                       )}
                     >
@@ -367,26 +344,7 @@ export default function HeaderClient() {
                 </>
               )}
 
-              {!user && pathname === '/' && (
-                <li className="mt-4">
-                  <div className="grid gap-2">
-                    <Link
-                      href="/signup"
-                      className="flex min-h-[44px] w-full items-center justify-center rounded-lg bg-slate-950 px-4 py-3 text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-                    >
-                      Criar conta
-                    </Link>
-                    <Link
-                      href="/contato"
-                      className="flex min-h-[44px] w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-3 text-slate-700 transition hover:border-brand-500 hover:text-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
-                    >
-                      Falar com vendas
-                    </Link>
-                  </div>
-                </li>
-              )}
-
-              <li className="mt-2">
+              {authConfigured && <li className="mt-2">
                 <button
                   type="button"
                   onClick={handleAuth}
@@ -395,7 +353,7 @@ export default function HeaderClient() {
                   {user ? 'Sair' : 'Entrar'}
                   {user ? <LogOut className="h-4 w-4" aria-hidden /> : <LogIn className="h-4 w-4" aria-hidden />}
                 </button>
-              </li>
+              </li>}
             </ul>
           </nav>
         </>

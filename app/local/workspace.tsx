@@ -138,7 +138,7 @@ export default function LocalWorkspace() {
               </div>
             )}
           </article>
-          <article className="rounded-2xl border border-slate-300 bg-white p-5 sm:p-7 dark:border-slate-700 dark:bg-slate-900">
+          <article id="conferir" className="scroll-mt-24 rounded-2xl border border-slate-300 bg-white p-5 sm:p-7 dark:border-slate-700 dark:bg-slate-900">
             <h2 className="flex items-center gap-2 text-xl font-semibold"><Fingerprint size={21} aria-hidden="true" /> Conferir integridade</h2>
             <p className="mb-5 mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">
               Compare o arquivo com o SHA-256 de um comprovante obtido de uma fonte confiável.
