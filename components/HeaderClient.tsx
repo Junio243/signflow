@@ -40,8 +40,9 @@ const NAV_LINKS = [
 
 const LANDING_LINKS = [
   { href: '/#funcionalidades', label: 'Ferramentas' },
-  { href: '/#institucional', label: 'Institucional' },
   { href: '/validate/demo', label: 'Demonstração' },
+  { href: '/#institucional', label: 'Institucional' },
+  { href: '/contato', label: 'Contato' },
 ]
 
 export default function HeaderClient() {
