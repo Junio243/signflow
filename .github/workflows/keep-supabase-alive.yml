@@ -2,27 +2,39 @@ name: Keep Supabase Alive
 
 on:
   schedule:
-    # Executa a cada 5 dias às 08:00 UTC (05:00 horário de Brasília)
+    # Executa a cada 5 dias às 08:00 UTC (05:00 no horário de Brasília).
     - cron: '0 8 */5 * *'
-  workflow_dispatch: # Permite execução manual pelo GitHub
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/keep-supabase-alive.yml']
+
+permissions: {}
 
 jobs:
   ping-supabase:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
-      - name: Ping Supabase Database
+      - name: Check Supabase Data API
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          response=$(curl -s -o /dev/null -w "%{http_code}" \
-            -X GET "$SUPABASE_URL/rest/v1/?limit=1" \
-            -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY")
-          
-          if [ "$response" -eq 200 ]; then
-            echo "✅ Supabase está ativo! Status: $response"
-          else
-            echo "❌ Falha ao conectar ao Supabase. Status: $response"
+          set -euo pipefail
+          if [[ -z "$SUPABASE_URL" || -z "$SUPABASE_ANON_KEY" ]]; then
+            echo "::error::Configure SUPABASE_URL e SUPABASE_ANON_KEY no GitHub Actions."
             exit 1
           fi
+
+          # Usa o endpoint de uma tabela com RLS, sem ler nem devolver registros.
+          response=$(curl --silent --show-error --connect-timeout 5 --max-time 15 \
+            --proto '=https' --output /dev/null --write-out '%{http_code}' \
+            --header "apikey: $SUPABASE_ANON_KEY" \
+            "${SUPABASE_URL%/}/rest/v1/notifications?select=id&limit=0")
+
+          if [[ "$response" != 200 ]]; then
+            echo "::error::Falha na consulta ao Supabase (HTTP $response)."
+            exit 1
+          fi
+          echo "Supabase Data API respondeu HTTP 200."
