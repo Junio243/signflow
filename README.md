@@ -26,6 +26,14 @@ Abra [127.0.0.1:3000/local](http://127.0.0.1:3000/local). Para desenvolvimento c
 
 O registro visual fica separado da assinatura digital CMS. O modo de conferência SHA-256 mede igualdade dos bytes. O CLI permite assinar com um certificado fornecido pelo operador, e a confiança no certificado segue a entidade emissora e a política do leitor. Armazene o certificado em local protegido. O modo local não funciona como serviço de verificação de ICP-Brasil.
 
+### Demonstração rápida: conferir a cópia
+
+1. Abra `/local`. Em **Preparar PDF**, selecione um PDF de exemplo e informe um nome fictício. Quando o resultado estiver pronto, clique em **Baixar PDF** e **Baixar comprovante**.
+2. Em **Conferir integridade**, selecione o PDF baixado. Cole o valor `outputSha256` do comprovante JSON e clique em **Conferir PDF**. O PDF deve corresponder ao hash informado.
+3. Selecione o PDF original e confira de novo com o mesmo `outputSha256`. O resultado deve indicar que não corresponde, porque a cópia preparada ganhou uma página de registro visual. Para conferir o original, use `originalSha256`.
+
+Essa conferência compara os bytes do PDF. Ela não verifica a identidade de quem assinou nem a validade de um certificado.
+
 ## Desenvolvimento e testes
 
 ```powershell
