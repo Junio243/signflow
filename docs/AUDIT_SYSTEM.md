@@ -198,8 +198,9 @@ O sistema de auditoria está integrado nos seguintes endpoints:
 
 - ✅ `/api/upload` - Upload de documentos
 - ✅ `/api/documents/sign` - Assinatura de documentos
-- ✅ `/api/documents/validate/[id]` - Validação de documentos
 - ✅ `/api/documents/delete` - Exclusão de documentos
+
+> Nota: a rota legada `/api/documents/validate/[id]` foi removida por ser código morto duplicado (issue #93). O endpoint de validação atual é `/api/validate/[id]`, que ainda não registra auditoria — integração pendente.
 
 ## Próximos Passos
 
