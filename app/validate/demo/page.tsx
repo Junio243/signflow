@@ -1,5 +1,15 @@
 'use client'
 
+/**
+ * Demonstração pública do fluxo de validação de documentos (/validate/demo).
+ *
+ * Mostra aos visitantes, com dados simulados, como se apresenta a página de
+ * validação de um documento compartilhado (QR code + linha do tempo de
+ * eventos de assinatura). É a demo linkada na página inicial, nas seções de
+ * landing, no header e no footer (app/page.tsx, app/components/landing/*,
+ * components/HeaderClient.tsx) — atualize esses links antes de removê-la.
+ */
+
 import { useEffect, useMemo, useState } from 'react'
 import { ShieldCheck, Download } from 'lucide-react'
 import QRCode from 'qrcode'
